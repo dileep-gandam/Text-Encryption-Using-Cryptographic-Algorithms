@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AES-256 Encryption App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h2, h3 {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .encrypt-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .decrypt-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        #output {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            word-wrap: break-word;
+            min-height: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>AES-256 Text Encryption & Decryption</h2>
+
+    <textarea
+        id="input"
+        rows="6"
+        placeholder="Enter text or encrypted text here...">
+    </textarea>
+
+    <br><br>
+
+    <button class="encrypt-btn" onclick="processText('encrypt')">
+        Encrypt
+    </button>
+
+    <button class="decrypt-btn" onclick="processText('decrypt')">
+        Decrypt
+    </button>
+
+    <h3>Result</h3>
+
+    <div id="output"></div>
+
+    <script>
+        async function processText(action) {
+
+            const input = document.getElementById("input").value;
+
+            const body =
+                action === "encrypt"
+                ? { text: input }
+                : { ciphertext: input };
+
+            try {
+
+                const response = await fetch(`/${action}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+
+                document.getElementById("output").innerText =
+                    data.result || data.error;
+
+            } catch (error) {
+
+                document.getElementById("output").innerText =
+                    "Error: " + error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
